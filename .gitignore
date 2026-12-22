@@ -1,0 +1,45 @@
+# Python
+.venv/
+.python/
+.flybody-env/
+.flybody-policy-env/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+
+# Local credentials and settings
+.env
+.env.*
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+/.idea/
+/.vscode/
+/.codex/
+/.claude/
+/.opencode/
+/.agents/
+/AGENTS.md
+/CLAUDE.md
+
+# Test and analysis caches
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+/.nightly-baseline.sqlite
+
+# Local data and experiment output
+/.menagerie/
+/docs/
+/handoff/
+/reports/
+/experiments/run_llm_fly_control_02.py
+/experiments/run_llm_fly_control_03.py
+MUJOCO_LOG.TXT

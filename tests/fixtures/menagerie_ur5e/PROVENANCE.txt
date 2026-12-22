@@ -1,0 +1,6 @@
+Upstream project: https://github.com/google-deepmind/mujoco_menagerie
+Pinned revision: 370c43965323c0944b433b202aac5058b5f907a9
+Source: universal_robots_ur5e/ur5e.xml
+License: BSD-3-Clause, reproduced in LICENSE
+Test fixture with external visual mesh dependencies removed. It can be
+loaded without downloading the upstream mesh directory.

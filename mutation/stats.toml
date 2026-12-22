@@ -1,0 +1,8 @@
+[cosmic-ray]
+module-path = "src/swatter/eval/stats.py"
+timeout = 120.0
+excluded-modules = []
+test-command = 'pytest tests/eval/test_stats.py tests/eval/test_stats_behaviour.py -x -q -m "not slow and not mc"'
+
+[cosmic-ray.distributor]
+name = "local"

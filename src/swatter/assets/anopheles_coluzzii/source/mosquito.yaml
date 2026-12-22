@@ -1,0 +1,105 @@
+# ---------------------------------------------------------------------------------------------------------------------
+# Initial skeleton coordinates
+init_skeleton3d:
+  body: # Initialise a body with 3 segments (proboscis-head, torso, abdomen) along x axis (only scaling need to be correct)
+    proboscis_tip: [1.5, 0.0, 0.0]  # [x, y, z]
+    proboscis_head_joint: [0.8, 0.0, 0.0]
+    head_torso_joint: [0.5, 0.0, 0.0]
+    right_wing_hinge: [0.0, -0.2, 0.2]
+    left_wing_hinge: [0.0, 0.2, 0.2]
+    torso_abdomen_joint: [-0.5, 0.0, 0.0]
+    abdomen_middle: [-1, 0.0, 0.0]
+    abdomen_tip: [-1.5, 0.0, 0.0]
+
+  limbs:
+    wing: # Initialise a flat wing (right) with 8 point (in 2d space), the hinge will be later set to be on the body hinge
+      hinge: [0.0, 0.0, 0.0]
+      leading_edge_q1: [0.16042977826857957, 0.7119118864875, 0.0]
+      leading_edge_q2: [0.22836369250916075, 1.423823772975, 0.0]
+      leading_edge_q3: [0.28034424307176603, 2.1357356594625, 0.0]
+      tip: [0.0, 2.84764754595, 0.0]
+      trailing_edge_q1: [-0.4781754771270078, 0.7119118864875, 0.0]
+      trailing_edge_q2: [-0.5213716654313129, 1.423823772975, 0.0]
+      trailing_edge_q3: [-0.4118685444636572, 2.1357356594625, 0.0]
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Initial kinematic parameters
+init_params:
+  body:
+    default_pitch_a: 28.5  # 47.5  # Angle btw torso (x axis of body ref. frame) and heading (x axis of stroke ref. frame)
+    yaw_a: 0.0
+    pitch_a: 0.0
+    roll_a: 0.0
+
+    proboscis_torso_a: 145.0
+    torso_abdomen_a: 170.0
+
+    proboscis_l: 0.0014
+    torso_l: 0.001
+    hinges_l: 0.0005
+    abdomen_l: 0.002
+
+    ratio_com_torso: 0.33  # [0, 1] => 0: at the torso_abdomen_joint, 1: at the head_torso_joint
+    ratio_proboscis_head: 0.27  # [0, 1] => 0: at the head_torso_joint, 1: at the proboscis_tip
+    ratio_body: 1.0
+
+    x_com: 0.0
+    y_com: 0.0
+    z_com: 0.0
+
+  limbs:
+    wing:
+      stroke_a: 0.0
+      deviation_a: 0.0
+      rotation_a: 0.0
+
+      span: 0.0025
+      chord: 0.0005
+
+      ratio_wing: 1.0
+      aspect_ratio: 5.0
+
+      x_hinge: 0.0
+      y_hinge: 0.0
+      z_hinge: 0.0
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Initial bounds for kinematic parameters
+init_bounds:
+  body:
+    default_pitch_a: [10.0, 40.0]
+
+    yaw_a: [-180.0, 180.0]
+    pitch_a: [-45.0, 45.0]  # [-45.0, 90.0]
+    roll_a: [-45.0, 45.0]  # [-110.0, 110.0]
+
+    ratio_com_torso: [0.0, 1.0]
+    ratio_proboscis_head: [0.0, 1.0]
+
+    proboscis_torso_a: [90.0, 270.0]
+    torso_abdomen_a: [90.0, 270.0]
+    proboscis_l: [0.0002, 0.01]
+    torso_l: [0.0005, 0.02]
+    hinges_l: [0.0002, 0.01]
+    abdomen_l: [0.0005, 0.02]
+
+    ratio_body: [0.1, 10]
+
+    x_com: [-0.15, 0.15]
+    y_com: [-0.15, 0.15]
+    z_com: [-0.15, 0.15]
+
+  limbs:
+    wing:
+      stroke_a: [-90.0, 90.0]
+      deviation_a: [-90.0, 90.0]
+      rotation_a: [0.0, 180.0]
+      span: [0.0005, 0.01]
+      chord: [0.0001, 0.005]
+
+      ratio_wing: [0.1, 10]
+      aspect_ratio: [0.1, 10]
+
+      x_hinge: [-0.15, 0.15]
+      y_hinge: [-0.15, 0.15]
+      z_hinge: [-0.15, 0.15]

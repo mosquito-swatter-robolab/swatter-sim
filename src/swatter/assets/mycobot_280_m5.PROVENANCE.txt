@@ -1,0 +1,7 @@
+Upstream project: https://github.com/elephantrobotics/mycobot_ros
+Pinned revision: c0d6fbe8f7d9b18b46a9fcb0b041e5bc2d66196b
+Source: mycobot_description/urdf/mycobot_280_m5/mycobot_280_m5.urdf
+License: BSD-3-Clause, reproduced verbatim in mycobot_280_m5.LICENSE
+The [fullname] placeholder occurs in the upstream LICENSE at this revision.
+The simplified MuJoCo model uses primitive geometry instead of the original
+meshes. Its actuator and contact settings are simulation assumptions.

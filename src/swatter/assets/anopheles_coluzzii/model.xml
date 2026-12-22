@@ -1,0 +1,45 @@
+<mujoco model="anopheles_coluzzii_si">
+ <compiler angle="radian" autolimits="true" boundmass="1e-10" boundinertia="1.1e-15" inertiafromgeom="true" settotalmass="0.00000123"/>
+ <option timestep="0.0001" gravity="0 0 -9.81" integrator="implicitfast"/>
+ <visual><headlight diffuse="0.85 0.85 0.85" ambient="0.35 0.35 0.35"/><global azimuth="135" elevation="-20" offwidth="1280" offheight="960"/><map znear="0.0001" zfar="100"/></visual>
+ <asset><mesh name="wing_outline" file="acoluzzii_wing.obj" inertia="shell"/><material name="wing_mat" rgba="0.72 0.82 0.68 0.82" specular="0.25" shininess="0.35"/></asset>
+ <default><geom contype="2" conaffinity="0" rgba="0.42 0.30 0.20 1"/><joint damping="1e-8" armature="1e-12"/></default>
+ <worldbody><geom name="ground" type="plane" pos="0 0 0" size="1 1 0.001" contype="1" conaffinity="2" rgba="0.75 0.75 0.75 1"/><light pos="0.01 -0.01 0.02" dir="-0.3 0.5 -1" diffuse="0.9 0.9 0.9"/><camera name="inspect" pos="0.005 -0.008 0.006" xyaxes="0.848 0.530 0 -0.240 0.384 0.892"/>
+  <body name="mosquito_root" pos="0 0 0.004"><freejoint name="root_free"/>
+   <geom name="thorax_shape" type="ellipsoid" size="0.00050 0.00020 0.00018" mass="0.00000062"/>
+   <body name="head" pos="0.0006548197364 0 -0.0001084059465" quat="0.9537169507 0 0.3007057995 0">
+    <geom name="head_shape" type="ellipsoid" size="0.000189 0.00012 0.00013" mass="0.00000030"/>
+    <geom name="eye_left" type="ellipsoid" pos="0.00005 0.00010 0.00004" size="0.00007 0.00006 0.00007" mass="0.00000001" rgba="0.08 0.05 0.04 1"/>
+    <geom name="eye_right" type="ellipsoid" pos="0.00005 -0.00010 0.00004" size="0.00007 0.00006 0.00007" mass="0.00000001" rgba="0.08 0.05 0.04 1"/>
+    <geom name="antenna_L" type="capsule" fromto="0.00012 0.0001 0.0001 0.00048 0.00018 0.00023" size="0.000009" mass="0.00000001" contype="0" conaffinity="0"/>
+    <geom name="antenna_R" type="capsule" fromto="0.00012 -0.0001 0.0001 0.00048 -0.00018 0.00023" size="0.000009" mass="0.00000001" contype="0" conaffinity="0"/>
+   </body>
+   <geom name="proboscis" type="capsule" fromto="0.0008096394727 0 -0.0002168118929 0.001646812862 0 -0.0008030070109" size="0.000025" mass="0.000005"/>
+   <geom name="abdomen_shape" type="ellipsoid" pos="-0.001484807753 0 0.0001736481777" quat="0.9961946981 0 0.08715574275 0" size="0.001 0.00017 0.00017" mass="0.00000020"/>
+   <body name="wing_L" pos="0 0.00025 0.00018">
+    <joint name="wing_L_stroke_j" axis="1 0 0" range="-1.57 1.57"/><joint name="wing_L_deviation_j" axis="0 1 0" range="-0.8 0.8"/><joint name="wing_L_feather_j" axis="0 0 1" range="-0.8 0.8"/>
+    <geom name="wing_L_outline" type="mesh" mesh="wing_outline" quat="1 0 0 0" mass="0.00000002" material="wing_mat" contype="0" conaffinity="0"/>
+   </body>
+   <body name="wing_R" pos="0 -0.00025 0.00018">
+    <joint name="wing_R_stroke_j" axis="1 0 0" range="-1.57 1.57"/><joint name="wing_R_deviation_j" axis="0 1 0" range="-0.8 0.8"/><joint name="wing_R_feather_j" axis="0 0 1" range="-0.8 0.8"/>
+    <geom name="wing_R_outline" type="mesh" mesh="wing_outline" quat="0 1 0 0" mass="0.00000002" material="wing_mat" contype="0" conaffinity="0"/>
+   </body>
+   <geom name="leg_1_L_coxa" type="capsule" fromto="0.0003 0.00014 -8e-05 0.00038 0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_1_L_femur" type="capsule" fromto="0.00038 0.00037 -0.00036 0.00045 0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_1_L_tibia" type="capsule" fromto="0.00045 0.00079 -0.00056 0.00052 0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+   <geom name="leg_1_R_coxa" type="capsule" fromto="0.0003 -0.00014 -8e-05 0.00038 -0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_1_R_femur" type="capsule" fromto="0.00038 -0.00037 -0.00036 0.00045 -0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_1_R_tibia" type="capsule" fromto="0.00045 -0.00079 -0.00056 0.00052 -0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+   <geom name="leg_2_L_coxa" type="capsule" fromto="0 0.00014 -8e-05 0 0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_2_L_femur" type="capsule" fromto="0 0.00037 -0.00036 0 0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_2_L_tibia" type="capsule" fromto="0 0.00079 -0.00056 0 0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+   <geom name="leg_2_R_coxa" type="capsule" fromto="0 -0.00014 -8e-05 0 -0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_2_R_femur" type="capsule" fromto="0 -0.00037 -0.00036 0 -0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_2_R_tibia" type="capsule" fromto="0 -0.00079 -0.00056 0 -0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+   <geom name="leg_3_L_coxa" type="capsule" fromto="-0.0003 0.00014 -8e-05 -0.0003 0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_3_L_femur" type="capsule" fromto="-0.0003 0.00037 -0.00036 -0.0003 0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_3_L_tibia" type="capsule" fromto="-0.0003 0.00079 -0.00056 -0.0004 0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+   <geom name="leg_3_R_coxa" type="capsule" fromto="-0.0003 -0.00014 -8e-05 -0.0003 -0.00037 -0.00036" size="0.000018" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_3_R_femur" type="capsule" fromto="-0.0003 -0.00037 -0.00036 -0.0003 -0.00079 -0.00056" size="0.000014" mass="0.000000005" contype="0" conaffinity="0"/>
+   <geom name="leg_3_R_tibia" type="capsule" fromto="-0.0003 -0.00079 -0.00056 -0.0004 -0.00127 -0.00118" size="0.000010" mass="0.000000005" contype="2" conaffinity="1"/>
+  </body></worldbody></mujoco>

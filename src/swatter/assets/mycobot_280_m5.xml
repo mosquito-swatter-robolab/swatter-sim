@@ -1,0 +1,83 @@
+<mujoco model="mycobot_280_m5">
+  <compiler angle="radian" autolimits="true" eulerseq="XYZ"/>
+  <option gravity="0 0 -9.81" integrator="implicitfast"/>
+  <default>
+    <joint damping="2" armature="0.01" limited="true"/>
+    <geom friction="0.8 0.1 0.1" density="650"/>
+    <position kp="90" kv="8" forcerange="-12 12"/>
+  </default>
+  <worldbody>
+    <body name="base" pos="0 0 0.11">
+      <geom name="base_pedestal" type="cylinder" size="0.055 0.045" rgba="0.12 0.14 0.17 1"/>
+      <geom type="cylinder" pos="0 0 0.055" size="0.047 0.012" rgba="0.08 0.09 0.11 1"/>
+      <geom name="base_neck" type="cylinder" pos="0 0 0.093" size="0.029 0.039" rgba="0.48 0.5 0.52 1" density="0" contype="0" conaffinity="0"/>
+      <body name="joint1" pos="0 0 0.13156">
+        <joint name="joint2_to_joint1" type="hinge" axis="0 0 1" range="-2.9321 2.9321"/>
+        <geom type="cylinder" size="0.041 0.035" rgba="0.1 0.28 0.58 1"/>
+        <body name="joint2" euler="0 1.5708 -1.5708">
+          <joint name="joint3_to_joint2" type="hinge" axis="0 0 1" range="-2.4434 2.4434"/>
+          <geom type="capsule" fromto="0 0 0 -0.1104 0 0" size="0.031" rgba="0.66 0.69 0.72 1"/>
+          <geom type="cylinder" size="0.037 0.026" rgba="0.1 0.28 0.58 1"/>
+          <body name="joint3" pos="-0.1104 0 0">
+            <joint name="joint4_to_joint3" type="hinge" axis="0 0 1" range="-2.6179 2.6179"/>
+            <geom type="capsule" fromto="0 0 0 -0.096 0 0.06462" size="0.029" rgba="0.66 0.69 0.72 1"/>
+            <geom type="cylinder" pos="-0.096 0 0.06462" size="0.035 0.025" rgba="0.1 0.28 0.58 1"/>
+            <body name="joint4" pos="-0.096 0 0.06462" euler="0 0 -1.5708">
+              <joint name="joint5_to_joint4" type="hinge" axis="0 0 1" range="-2.6179 2.6179"/>
+              <geom type="capsule" fromto="0 0 0 0 -0.07318 0" size="0.025" rgba="0.66 0.69 0.72 1"/>
+              <body name="joint5" pos="0 -0.07318 0" euler="1.5708 -1.5708 0">
+                <joint name="joint6_to_joint5" type="hinge" axis="0 0 1" range="-2.7052 2.7925"/>
+                <geom type="cylinder" size="0.027 0.022" rgba="0.1 0.28 0.58 1"/>
+                <geom type="capsule" fromto="0 0 0 0 0.0456 0" size="0.022" rgba="0.66 0.69 0.72 1"/>
+                <body name="wrist_3_link" pos="0 0.0456 0" euler="-1.5708 0 0">
+                  <joint name="joint6output_to_joint6" type="hinge" axis="0 0 1" range="-3.14 3.14159"/>
+                  <geom type="cylinder" size="0.022 0.018" rgba="0.1 0.28 0.58 1"/>
+                  <body name="demo_swatter" pos="0 0 0.075" euler="0 0 3.141592653589793">
+                    <geom name="swatter_mount" type="capsule" fromto="0 0 -0.075 0 0 -0.008" size="0.009" rgba="0.12 0.13 0.15 1" density="0" contype="0" conaffinity="0"/>
+                    <geom name="swatter_mount_elbow" type="capsule" fromto="0 0 -0.008 0 -0.055 0" size="0.009" rgba="0.12 0.13 0.15 1" density="0" contype="0" conaffinity="0"/>
+                    <geom name="swatter_grip" type="capsule" fromto="0 -0.055 0 0 -0.19 0" size="0.012" rgba="0.12 0.13 0.15 1" contype="0" conaffinity="0"/>
+                    <geom name="swatter_collar" type="capsule" fromto="-0.012 -0.048 0 0.012 -0.048 0" size="0.009" rgba="0.19 0.2 0.22 1" contype="0" conaffinity="0"/>
+                    <geom name="swatter_rim" type="capsule" fromto="0.064 0 0 0.059 0.0245 0" size="0.004" rgba="1 0.62 0.035 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.059 0.0245 0 0.0453 0.0453 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.0453 0.0453 0 0.0245 0.059 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.0245 0.059 0 0 0.064 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0 0.064 0 -0.0245 0.059 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.0245 0.059 0 -0.0453 0.0453 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.0453 0.0453 0 -0.059 0.0245 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.059 0.0245 0 -0.064 0 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.064 0 0 -0.059 -0.0245 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.059 -0.0245 0 -0.0453 -0.0453 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.0453 -0.0453 0 -0.0245 -0.059 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.0245 -0.059 0 0 -0.064 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0 -0.064 0 0.0245 -0.059 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.0245 -0.059 0 0.0453 -0.0453 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.0453 -0.0453 0 0.059 -0.0245 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="0.059 -0.0245 0 0.064 0 0" size="0.004" rgba="0.93 0.27 0.025 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.04 -0.04 0 0.04 0.04 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.04 0.04 0 0.04 -0.04 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.057 -0.025 0 0.057 0.025 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.057 0.025 0 0.057 -0.025 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.025 -0.057 0 0.025 0.057 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <geom type="capsule" fromto="-0.025 0.057 0 0.025 -0.057 0" size="0.0015" rgba="1 0.68 0.08 1" contype="0" conaffinity="0"/>
+                    <site name="demo_swatter_site" size="0.004"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="home" qpos="0 0 0 0 0 0" ctrl="0 0 0 0 0 0"/>
+  </keyframe>
+  <actuator>
+    <position name="joint1_act" joint="joint2_to_joint1" ctrlrange="-2.9321 2.9321"/>
+    <position name="joint2_act" joint="joint3_to_joint2" ctrlrange="-2.4434 2.4434"/>
+    <position name="joint3_act" joint="joint4_to_joint3" ctrlrange="-2.6179 2.6179"/>
+    <position name="joint4_act" joint="joint5_to_joint4" ctrlrange="-2.6179 2.6179"/>
+    <position name="joint5_act" joint="joint6_to_joint5" ctrlrange="-2.7052 2.7925"/>
+    <position name="joint6_act" joint="joint6output_to_joint6" ctrlrange="-3.14 3.14159"/>
+  </actuator>
+</mujoco>
